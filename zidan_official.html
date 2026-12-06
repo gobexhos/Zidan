@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b3d">
+<title>ZIDAN OFFICIAL</title>
+<style>
+:root{--navy:#06152f;--blue:#087cf0;--cyan:#39c8ff;--gold:#ffd45a;--white:#f5f9ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--white);background:radial-gradient(circle at 50% -10%,#174d88 0,#0b2850 35%,#050d20 78%);padding:18px}
+.wrap{max-width:760px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:#0b1e3bdc;border:1px solid #ffffff20;border-radius:20px;box-shadow:0 12px 35px #0005}
+.profile{display:flex;align-items:center;gap:11px;min-width:0}
+.avatar{width:55px;height:55px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:linear-gradient(135deg,#087cf0,#ffd45a);display:grid;place-items:center;font-weight:900;color:#06152f;font-size:19px;overflow:hidden;flex:none}
+.name{font-weight:850;letter-spacing:.3px;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.verify{width:18px;height:18px;display:inline-grid;place-items:center;background:#1689ff;color:white;font-size:12px;font-weight:900;clip-path:polygon(50% 0%,61% 8%,75% 4%,82% 17%,96% 25%,92% 39%,100% 50%,92% 62%,96% 76%,82% 83%,75% 96%,61% 92%,50% 100%,39% 92%,25% 96%,18% 83%,4% 76%,8% 62%,0 50%,8% 38%,4% 24%,18% 17%,25% 4%,39% 8%)}
+.sub{font-size:11px;color:#b8cce8;margin-top:3px}
+.presence{font-size:12px;font-weight:800;border:1px solid #ffffff26;border-radius:30px;padding:9px 12px;white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#36dc88;margin-right:6px;box-shadow:0 0 10px currentColor}
+h2{text-align:center;font-size:17px;letter-spacing:1.3px;margin:26px 0 12px}
+.carousel{position:relative;overflow:hidden;border-radius:23px;border:1px solid #ffffff30;box-shadow:0 18px 40px #0006;background:#0a2348;touch-action:pan-y}
+.track{display:flex;transition:transform .45s ease}
+.slide{min-width:100%;height:225px;padding:25px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(125deg,#087cf0,#102c5a 65%,#e0a72b)}
+.slide:nth-child(2){background:linear-gradient(125deg,#173b75,#087baf,#e1a92c)}
+.slide:nth-child(3){background:linear-gradient(125deg,#111c42,#5a3b91,#087cf0)}
+.slide small{font-weight:800;letter-spacing:2px;color:#ffe08a}
+.slide h3{font-size:25px;margin:8px 0 5px}
+.slide p{margin:0;color:#e8f3ff;font-size:13px}
+.dots{display:flex;justify-content:center;gap:7px;padding:12px}
+.dots button{width:8px;height:8px;border:0;border-radius:20px;background:#7893b8;padding:0}
+.dots button.active{width:23px;background:var(--gold)}
+.nav{display:flex;justify-content:space-between;padding:0 12px 12px}
+.nav button,.primary{border:1px solid #ffffff35;background:#102e59;color:white;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer}
+.panel{margin-top:22px;padding:20px;border:1px solid #ffffff2b;border-radius:22px;background:linear-gradient(145deg,#102b52eF,#09172feF);box-shadow:0 14px 35px #0005}
+.panel-title{text-align:center;font-size:14px;line-height:1.5;letter-spacing:1px;font-weight:900;color:#ffe08a;margin:0 0 13px}
+.coming{padding:24px 12px;text-align:center;border:1px dashed #5caaff88;border-radius:16px;background:linear-gradient(120deg,#0d3970,#13264a);font-weight:950;font-size:23px;letter-spacing:2px;color:#fff;cursor:pointer;text-shadow:0 3px 15px #39aaff88}
+.hint{text-align:center;color:#a9c2e4;font-size:11px;margin:10px 0 0}
+.footer{display:grid;gap:10px;margin:22px 0 12px}
+.footer-item{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:15px;background:#0c2142;border:1px solid #ffffff26;font-weight:850;letter-spacing:.6px}
+.page{display:none;min-height:70vh;padding-top:20px}
+.page.show{display:block}
+.home.hide{display:none}
+.back{margin-bottom:15px}
+.detail-card{margin-top:18px;padding:34px 18px;border-radius:23px;border:1px solid #ffffff30;background:linear-gradient(145deg,#103c70,#0b1a38);text-align:center}
+.detail-card h2{font-size:22px;color:#ffe08a}
+.upload{display:block;margin:10px auto 0;max-width:210px;font-size:11px;color:#c5d8f2}
+.upload input{width:100%;margin-top:6px}
+@media(max-width:480px){body{padding:12px}.slide{height:205px}.slide h3{font-size:22px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="home" id="home">
+<header>
+  <div class="profile">
+    <div class="avatar" id="avatar">ZO</div>
+    <div>
+      <div class="name">ZIDAN OFFICIAL <span class="verify" title="Lencana dekoratif">✓</span></div>
+      <div class="sub">Halaman resmi kreator • Zidan Animation</div>
+      <label class="upload">Pilih foto profil<input type="file" id="photo" accept="image/*"></label>
+    </div>
+  </div>
+  <div class="presence" id="presence"><span class="dot"></span><span id="statusText">ONLINE</span></div>
+</header>
+
+<h2>UPDATE & PROMOSI</h2>
+<div class="carousel" id="carousel">
+  <div class="track" id="track">
+    <article class="slide" data-page="status"><small>STATUS 01 · UPDATE</small><h3>SELAMAT DATANG!</h3><p>Lihat kabar terbaru dari Zidan Official.</p></article>
+    <article class="slide" data-page="status"><small>STATUS 02 · ANIMASI</small><h3>ZIDAN ANIMATION</h3><p>Karya kreatif dan animasi 3D segera hadir.</p></article>
+    <article class="slide" data-page="status"><small>STATUS 03 · INFO</small><h3>STAY TUNED</h3><p>Ikuti update berikutnya di sini.</p></article>
+  </div>
+  <div class="dots" id="dots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
+  <div class="nav"><button id="prev">‹ Sebelumnya</button><button id="next">Selanjutnya ›</button></div>
+</div>
+
+<section class="panel">
+  <p class="panel-title">CARA MEMBUAT ANIMASI 3D BY ZIDANAANIMATION</p>
+  <div class="coming" data-page="tutorial">SEGERA HADIR!</div>
+  <p class="hint">Ketuk kotak untuk membuka halaman detail</p>
+</section>
+
+<div class="footer">
+  <div class="footer-item">ZIDAN ANIMATION <span class="verify">✓</span></div>
+  <div class="footer-item">ZIDAN OFFICIAL <span class="verify">✓</span></div>
+</div>
+<p class="hint">Lencana biru pada desain ini hanya elemen dekoratif, bukan verifikasi WhatsApp.</p>
+</div>
+
+<section class="page" id="detail">
+  <button class="back" id="back">← Kembali</button>
+  <div class="detail-card">
+    <div class="verify" style="margin:auto;width:28px;height:28px;font-size:17px">✓</div>
+    <h2 id="detailTitle">INFO ZIDAN OFFICIAL</h2>
+    <div class="coming" style="cursor:default">SEGERA HADIR!</div>
+    <p class="hint">Konten sedang disiapkan. Nantikan update selanjutnya!</p>
+  </div>
+</section>
+</div>
+<script>
+const track=document.getElementById('track'), slides=[...track.children], dots=[...document.querySelectorAll('#dots button')];
+let index=0,startX=0,timer;
+function show(n){index=(n+slides.length)%slides.length;track.style.transform=`translateX(-${index*100}%)`;dots.forEach((d,i)=>d.classList.toggle('active',i===index))}
+document.getElementById('prev').onclick=()=>show(index-1);
+document.getElementById('next').onclick=()=>show(index+1);
+dots.forEach((d,i)=>d.onclick=()=>show(i));
+function autoplay(){clearInterval(timer);timer=setInterval(()=>show(index+1),4000)}
+autoplay();
+const carousel=document.getElementById('carousel');
+carousel.addEventListener('touchstart',e=>{startX=e.touches[0].clientX},{passive:true});
+carousel.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>40)show(index+(dx<0?1:-1));autoplay()},{passive:true});
+carousel.addEventListener('click',e=>{if(e.target.closest('button'))return;openPage('STATUS ZIDAN OFFICIAL')});
+document.querySelectorAll('[data-page]').forEach(el=>el.addEventListener('click',()=>openPage(el.dataset.page==='tutorial'?'CARA MEMBUAT ANIMASI 3D':'STATUS ZIDAN OFFICIAL')));
+function openPage(title){document.getElementById('home').classList.add('hide');document.getElementById('detail').classList.add('show');document.getElementById('detailTitle').textContent=title;history.pushState({page:'detail'},'','#detail')}
+function goHome(){document.getElementById('home').classList.remove('hide');document.getElementById('detail').classList.remove('show')}
+document.getElementById('back').onclick=()=>{goHome();history.replaceState({},' ',location.pathname)};
+window.addEventListener('popstate',goHome);
+const statusText=document.getElementById('statusText'), presence=document.getElementById('presence');
+function updateStatus(){let online=navigator.onLine;statusText.textContent=online?'ONLINE':'OFFLINE';presence.querySelector('.dot').style.background=online?'#36dc88':'#ff5368';}
+window.addEventListener('online',updateStatus);window.addEventListener('offline',updateStatus);updateStatus();
+document.getElementById('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{const a=document.getElementById('avatar');a.textContent='';a.style.backgroundImage=`url("${reader.result}")`;a.style.backgroundSize='cover';a.style.backgroundPosition='center'};reader.readAsDataURL(f)});
+</script>
+</body>
+</html>
